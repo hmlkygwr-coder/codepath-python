@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#09245f"/>
+  <rect x="0" y="0" width="1200" height="120" fill="#0b326f"/>
+  <g transform="translate(70 155)">
+    <rect x="0" y="0" width="1060" height="380" rx="28" fill="#0d254f" stroke="#55aaff" stroke-width="5"/>
+    <circle cx="55" cy="55" r="13" fill="#ff6475"/>
+    <circle cx="95" cy="55" r="13" fill="#ffd43b"/>
+    <circle cx="135" cy="55" r="13" fill="#67e2b0"/>
+    <text x="180" y="65" fill="#dce9ff" font-family="Arial" font-size="30">main.py</text>
+    <rect x="35" y="92" width="420" height="245" rx="12" fill="#07162f"/>
+    <text x="65" y="150" fill="#ffe45c" font-family="monospace" font-size="35">name = "Python"</text>
+    <text x="65" y="205" fill="#55c3ff" font-family="monospace" font-size="35">print("Hello, " + name)</text>
+    <text x="65" y="260" fill="#c56cff" font-family="monospace" font-size="35">for i in range(3):</text>
+    <text x="65" y="315" fill="#67e2b0" font-family="monospace" font-size="35">    print("לומדים!")</text>
+  </g>
+  <text x="600" y="70" fill="#ffffff" font-family="Arial" font-size="58" font-weight="700" text-anchor="middle">לומדים קוד - Python</text>
+</svg>

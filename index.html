@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09245f" />
+    <meta name="description" content="קורס Python אינטראקטיבי מתחילים: לימוד צעד אחר צעד, תרגול קוד ובדיקות אוטומטיות." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content="לומדים קוד - Python" />
+    <meta property="og:description" content="תכנת בצורה פשוטה וברורה עם תרגילים אינטראקטיביים ועוזר לימוד." />
+    <meta property="og:url" content="https://hmlkygwr-coder.github.io/codepath-python/" />
+    <meta property="og:image" content="https://hmlkygwr-coder.github.io/codepath-python/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="לומדים קוד - Python" />
+    <meta name="twitter:description" content="קורס Python אינטראקטיבי מתחילים." />
+    <meta name="twitter:image" content="https://hmlkygwr-coder.github.io/codepath-python/og-image.svg" />
+    <title>Codepath — מלמד Python</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.svg" />
+    <link rel="canonical" href="https://hmlkygwr-coder.github.io/codepath-python/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "לומדים קוד - Python",
+        "description": "קורס Python אינטראקטיבי למתחילים עם תרגילים ובדיקות אוטומטיות.",
+        "inLanguage": "he",
+        "educationalLevel": "Beginner",
+        "provider": {
+          "@type": "Organization",
+          "name": "Codepath"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">&lt;/&gt;</div>
+        <span>Codepath</span>
+      </div>
+      <div class="level-card">
+        <div class="level-row">
+          <span>רמת הלמידה</span>
+          <strong id="levelLabel">מתחיל</strong>
+        </div>
+        <div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div>
+        <small id="progressText">0 מתוך 4 תרגילים</small>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="learn"><span class="nav-icon">⌂</span>ללמוד</button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">◫</span>ההתקדמות שלי</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">א</div>
+        <div><strong>לומד Python</strong><small>הלמידה היום: <span id="todayCount">0</span></small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="hero-title">
+          <div class="python-logo" aria-label="Python"><span class="python-logo-eye"></span></div>
+          <div>
+            <h1 id="pageTitle">לומדים קוד - Python</h1>
+            <p class="hero-subtitle">תכנת בצור פשוטה וברורה!</p>
+            <span class="hero-underline"></span>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-button" aria-label="שינוי מצב תצוגה">☀</button>
+      </header>
+
+      <section id="learnView" class="workspace">
+        <div class="lesson-panel">
+          <div class="lesson-heading">
+            <span id="lessonNumber">תרגיל 1</span>
+            <span id="difficulty" class="badge">קל</span>
+          </div>
+          <h2 id="lessonTitle">הדפסת הודעה</h2>
+          <p id="lessonDescription"></p>
+          <div id="lessonTeaching" class="lesson-teaching"></div>
+          <div id="learningFeedback" class="learning-feedback" hidden></div>
+          <div class="concept-cards" aria-label="חלקי הקוד">
+            <div class="concept-card variable"><span class="concept-icon">◈</span><div><strong>(Variable) משתנה</strong><small>משמש לשמירת ערך</small></div></div>
+            <div class="concept-card print"><span class="concept-icon">▣</span><div><strong>פקודת print</strong><small>מציגה מידע על המסך</small></div></div>
+            <div class="concept-card loop"><span class="concept-icon">↻</span><div><strong>(Loop) לולאה</strong><small>חוזרת על פעולה פעם אחר פעם</small></div></div>
+          </div>
+          <div class="code-example">
+            <div class="example-label">דוגמה</div>
+            <pre id="lessonExample"></pre>
+          </div>
+          <button id="hintButton" class="hint-button">הצג רמז</button>
+          <p id="hintText" class="hint-text" hidden></p>
+
+          <div class="lesson-nav">
+            <button id="prevButton" class="secondary-button" disabled>התרגיל הקודם</button>
+            <button id="nextButton" class="primary-button">תרגיל הבא ←</button>
+          </div>
+        </div>
+
+        <div class="editor-panel">
+          <div class="editor-toolbar">
+            <div class="file-tab"><span class="js-dot">PY</span> solution.py</div>
+            <button id="resetButton" class="text-button">איפוס</button>
+          </div>
+          <textarea id="codeEditor" spellcheck="false" aria-label="עורך קוד"></textarea>
+          <div class="editor-footer">
+            <button id="runButton" class="run-button"><span>▶</span> הרץ בדיקות</button>
+            <div class="console-status" id="consoleStatus"><span></span> מוכן לבדיקה</div>
+          </div>
+        </div>
+
+        <aside class="ai-panel" aria-label="עוזר AI">
+          <div class="ai-header">
+            <div class="ai-avatar">AI</div>
+            <div>
+              <strong>עוזר הלמידה</strong>
+              <small><span class="ai-online"></span> מוכן לעזור</small>
+            </div>
+            <button id="aiClose" class="ai-close" aria-label="סגור עוזר">×</button>
+          </div>
+          <div id="aiMessages" class="ai-messages" aria-live="polite">
+            <div class="ai-message bot">שלום! אני כאן לעזור שלב אחר שלב. אפשר לשאול אותי על התרגיל או לבקש רמז.</div>
+          </div>
+          <div class="ai-prompts">
+            <button data-prompt="הסבר לי את התרגיל">הסבר את התרגיל</button>
+            <button data-prompt="מה הטעות שלי?">בדוק את הקוד שלי</button>
+            <button data-prompt="תן לי רמז קטן">רמז קטן</button>
+          </div>
+          <form id="aiForm" class="ai-form">
+            <input id="aiInput" type="text" autocomplete="off" placeholder="שאל את העוזר..." aria-label="שאל את העוזר" />
+            <button type="submit" aria-label="שלח">➤</button>
+          </form>
+        </aside>
+      </section>
+
+      <section id="progressView" class="progress-view" hidden>
+        <div class="progress-hero">
+          <div>
+            <p class="eyebrow">סיכום אישי</p>
+            <h2>ההתקדמות שלך</h2>
+          </div>
+          <div class="completion-ring" id="completionRing"><strong id="completionPercent">0%</strong></div>
+        </div>
+        <div id="progressLessons" class="progress-lessons"></div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
