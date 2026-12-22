@@ -195,6 +195,10 @@ function addAiMessage(text, role = "bot") {
 async function aiResponse(question) {
   const lesson = lessons[currentLesson];
   const code = els.codeEditor.value;
+  const history = Array.from(aiMessages.querySelectorAll(".ai-message"))
+    .slice(-8)
+    .map(element => element.textContent.trim())
+    .filter(Boolean);
   try {
     const response = await fetch("/ask", {
       method: "POST",
@@ -202,7 +206,8 @@ async function aiResponse(question) {
       body: JSON.stringify({
         question,
         code,
-        lesson: currentLesson
+        lesson: currentLesson,
+        history
       })
     });
     if (response.ok) {

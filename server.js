@@ -8,7 +8,8 @@ const types = {
   ".html": "text/html",
   ".css": "text/css",
   ".js": "text/javascript",
-  ".svg": "image/svg+xml"
+  ".svg": "image/svg+xml",
+  ".png": "image/png"
 };
 const server = http.createServer((req, res) => {
   if (req.method === "POST" && req.url === "/ask") {
@@ -33,6 +34,9 @@ const server = http.createServer((req, res) => {
       const question = String(payload.question || "").trim();
       const code = String(payload.code || "").trim();
       const lesson = Number.isInteger(payload.lesson) ? payload.lesson : 0;
+      const history = Array.isArray(payload.history)
+        ? payload.history.slice(-8).map(item => String(item)).join(" ")
+        : "";
 
       const lessons = [
         ["משתנה ושורה הדפסה", "משתנה הוא שם שמחזיק ערך. הדוגמה: message = \"שלום עולם\". print(message) מדפיס את הערך שקיים במשתנה.", "צור את המשתנה message עם הערך 'שלום עולם', והוסף print(message)."],
@@ -48,7 +52,11 @@ const server = http.createServer((req, res) => {
       const q = question.toLowerCase();
       let answer;
 
-      if (/מה.*(עשית|עשיתם)|מה.*(קורה|בעיה)|תן.*עזרה|עזור/.test(q)) {
+      if (/^(עוד )?(דוגמה|תן דוגמה|עוד דוגמה)$/.test(q)) {
+        answer = `דוגמה לשלב ${lesson + 1}: ${lesson === 0 ? 'message = "שלום עולם"\nprint(message)' : lesson === 1 ? 'a = 4\nb = 3\nsum = a + b\nprint(sum)' : lesson === 2 ? 'name = "Dana"\ngreeting = f"שלום, {name}!"' : lesson === 3 ? 'def add(a, b):\n    return a + b' : lesson === 4 ? 'def is_even(n):\n    return n % 2 == 0' : lesson === 5 ? 'numbers = [1, 2, 3]\nfor n in numbers:\n    print(n)' : lesson === 6 ? 'evens = [n for n in numbers if n % 2 == 0]' : 'person = {"name": "Noa", "age": 25}'}`;
+      } else if (/למה.*(הקוד|זה|לא עובד)|לא הבנתי/.test(q) && history) {
+        answer = `נפרק את זה לשני צעדים: ראשית, ${info[1]} שנית, ${info[2]} אם עדיין לא ברור, כתבו לי איזה שורה גורמת לכם לעצור.`;
+      } else if (/מה.*(עשית|עשיתם)|מה.*(קורה|בעיה)|תן.*עזרה|עזור/.test(q)) {
         answer = `השלב הנוכחי הוא ${info[0]}. ${info[1]} בקצרה: ${info[2]}`;
       } else if (/רמז|קצת רמז|לא יודע|מתחיל/.test(q)) {
         answer = `רמז קטן: ${info[2]} אל תעתיקו פתרון מלא—נסו להשלים רק את החלק החסר בדוגמה.`;
